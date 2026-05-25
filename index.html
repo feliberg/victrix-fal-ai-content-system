@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victrix AI Content Prompt Builder</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-logo-mark">V</span>
+        <div>
+          <div class="header-title">Victrix AI Content Prompt Builder</div>
+          <div class="header-sub">Generador de prompts profesionales para fal.ai · Victrix Solutions</div>
+        </div>
+      </div>
+      <div class="header-badge">B2B · IA · Contenido</div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ── PRESETS ─────────────────────────────────────────────── -->
+    <section class="section">
+      <div class="section-label">Presets rápidos</div>
+      <div class="presets-row">
+        <button class="btn-preset" onclick="applyPreset('diagnostico')">🔍 Diagnóstico gratuito</button>
+        <button class="btn-preset" onclick="applyPreset('automatizacion')">⚙️ Automatización inteligente</button>
+        <button class="btn-preset" onclick="applyPreset('datos')">📊 Datos más claros</button>
+        <button class="btn-preset" onclick="applyPreset('procesos')">🔄 Procesos más eficientes</button>
+        <button class="btn-preset" onclick="applyPreset('tecnologia')">🚀 Tecnología para crecer</button>
+        <button class="btn-preset" onclick="applyPreset('auditoria')">📋 Auditoría de procesos</button>
+        <button class="btn-preset" onclick="applyPreset('ia')">🤖 IA para empresas</button>
+      </div>
+    </section>
+
+    <div class="layout">
+
+      <!-- ── FORMULARIO ──────────────────────────────────────────── -->
+      <div class="panel form-panel">
+
+        <section class="section">
+          <div class="section-label">Tipo de contenido</div>
+          <select id="tipo-contenido" class="input">
+            <option value="imagen-feed">Imagen para Instagram feed</option>
+            <option value="imagen-historia">Historia de Instagram</option>
+            <option value="reel">Reel / TikTok / YouTube Short</option>
+            <option value="video-corporativo">Video corporativo corto</option>
+            <option value="video-voiceover">Video con voz en off</option>
+            <option value="imagen-animar">Imagen base para animar</option>
+          </select>
+        </section>
+
+        <section class="section">
+          <div class="section-label">Objetivo</div>
+          <select id="objetivo" class="input">
+            <option value="diagnostico">Diagnóstico gratuito</option>
+            <option value="automatizacion">Automatización de procesos</option>
+            <option value="analisis">Análisis de datos</option>
+            <option value="ia">Inteligencia artificial para empresas</option>
+            <option value="optimizacion">Optimización operativa</option>
+            <option value="transformacion">Transformación digital</option>
+            <option value="caso-exito">Caso de éxito</option>
+            <option value="educativo">Post educativo</option>
+            <option value="captacion">Captación de clientes</option>
+            <option value="otro">Otro</option>
+          </select>
+        </section>
+
+        <section class="section">
+          <div class="section-label">Mensaje principal <span class="label-hint">(¿qué debe transmitir?)</span></div>
+          <textarea id="mensaje" class="input textarea-sm" placeholder="Ej: Mostramos cómo automatizar la gestión de ventas de tu empresa con Odoo"></textarea>
+        </section>
+
+        <section class="section">
+          <div class="section-label">Público objetivo</div>
+          <input id="publico" class="input" type="text" placeholder="Ej: Dueños de pymes argentinas de 5 a 50 empleados">
+        </section>
+
+        <section class="section">
+          <div class="section-label">Escena deseada <span class="label-hint">(describe el visual que imaginás)</span></div>
+          <textarea id="escena" class="input textarea-sm" placeholder="Ej: Consultor analizando dashboard en laptop junto a documentos de negocio, escritorio moderno, ambiente corporativo"></textarea>
+        </section>
+
+        <div class="two-col">
+          <section class="section">
+            <div class="section-label">Formato</div>
+            <select id="formato" class="input">
+              <option value="4:5">4:5 — Instagram feed</option>
+              <option value="9:16">9:16 — Reels / Stories / TikTok</option>
+              <option value="1:1">1:1 — Post cuadrado</option>
+              <option value="16:9">16:9 — Video horizontal</option>
+            </select>
+          </section>
+
+          <section class="section">
+            <div class="section-label">Nivel visual</div>
+            <select id="nivel-visual" class="input">
+              <option value="corporativo-realista">Corporativo realista</option>
+              <option value="premium-b2b">Premium B2B</option>
+              <option value="minimalista">Minimalista tecnológico</option>
+              <option value="consultoria">Consultoría estratégica</option>
+              <option value="ugc">UGC profesional</option>
+            </select>
+          </section>
+        </div>
+
+        <section class="section">
+          <div class="section-label">¿Incluir texto dentro de la imagen?</div>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="include-text" id="text-no" value="no" checked onchange="toggleTextoField()">
+              <span>No — dejar espacio para texto <span class="recommended">Recomendado</span></span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="include-text" id="text-yes" value="si" onchange="toggleTextoField()">
+              <span>Sí — solo frase corta (máx 7 palabras)</span>
+            </label>
+          </div>
+          <div id="alert-text" class="alert alert-warning" style="display:none;">
+            ⚠️ Para evitar errores ortográficos, se recomienda generar la imagen sin texto y agregarlo luego en <strong>Canva, Figma o CapCut</strong>.
+          </div>
+
+          <div id="frase-field" style="display:none; margin-top:10px;">
+            <input id="frase-corta" class="input" type="text" maxlength="80"
+              placeholder="Máx 7 palabras · Ej: Diagnóstico gratuito para tu empresa"
+              oninput="validarFrase(this)">
+            <div id="frase-warning" class="alert alert-error" style="display:none;">
+              ❌ La frase supera 7 palabras. Agregá el texto manualmente en Canva o Figma para evitar errores de la IA.
+            </div>
+            <div id="frase-ok" class="alert alert-success" style="display:none;">
+              ✓ Frase dentro del límite recomendado.
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-label">¿Usar logo de Victrix Solutions?</div>
+          <div id="alert-logo" class="alert alert-info">
+            💡 <strong>Nota:</strong> No le pidas a fal.ai que invente o recree el logo. Usá referencia de imagen cuando sea posible, o agregalo manualmente en Canva / CapCut después.
+          </div>
+          <div class="radio-group" style="margin-top:10px;">
+            <label class="radio-label">
+              <input type="radio" name="logo-opt" value="espacio" checked>
+              <span>Dejar espacio reservado para logo</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="logo-opt" value="referencia">
+              <span>Usar logo como referencia si fal.ai lo permite</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="logo-opt" value="manual">
+              <span>Agregar logo después manualmente</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="section" id="voiceover-section">
+          <div class="section-label">¿Generar guion de voz en off?</div>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="voiceover" value="no" checked onchange="toggleDuracion()">
+              <span>No</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="voiceover" value="si" onchange="toggleDuracion()">
+              <span>Sí</span>
+            </label>
+          </div>
+
+          <div id="duracion-field" style="display:none; margin-top:10px;">
+            <div class="section-label" style="margin-bottom:6px;">Duración del video</div>
+            <select id="duracion" class="input">
+              <option value="6s">6 segundos</option>
+              <option value="10s">10 segundos</option>
+              <option value="15s" selected>15 segundos</option>
+              <option value="30s">30 segundos</option>
+            </select>
+          </div>
+        </section>
+
+        <button class="btn-primary btn-full" onclick="generatePrompt()">
+          ✦ Generar prompt para fal.ai
+        </button>
+
+      </div>
+
+      <!-- ── OUTPUT ──────────────────────────────────────────────── -->
+      <div class="panel output-panel" id="output-section" style="display:none;">
+
+        <section class="section">
+          <div class="output-header">
+            <div class="section-label">Prompt principal <span class="label-hint">· listo para copiar en fal.ai</span></div>
+            <button class="btn-copy" onclick="copyText('output-prompt', this)">Copiar</button>
+          </div>
+          <textarea id="output-prompt" class="input textarea-output" readonly></textarea>
+        </section>
+
+        <section class="section">
+          <div class="output-header">
+            <div class="section-label">Negative prompt</div>
+            <button class="btn-copy" onclick="copyText('output-negative', this)">Copiar</button>
+          </div>
+          <textarea id="output-negative" class="input textarea-output textarea-neg" readonly></textarea>
+        </section>
+
+        <div id="voiceover-output" style="display:none;">
+          <section class="section">
+            <div class="output-header">
+              <div class="section-label">🎙️ Guion de voz en off</div>
+              <button class="btn-copy" onclick="copyText('output-voiceover', this)">Copiar</button>
+            </div>
+            <textarea id="output-voiceover" class="input textarea-output" readonly></textarea>
+          </section>
+          <section class="section">
+            <div class="output-header">
+              <div class="section-label">Prompt para generar voz (ElevenLabs / fal.ai TTS)</div>
+              <button class="btn-copy" onclick="copyText('output-tts-prompt', this)">Copiar</button>
+            </div>
+            <textarea id="output-tts-prompt" class="input textarea-output textarea-neg" readonly></textarea>
+          </section>
+        </div>
+
+        <div class="tip-box">
+          <div class="tip-title">Flujo recomendado</div>
+          <ol class="tip-list">
+            <li>Generá la imagen/video en fal.ai con este prompt.</li>
+            <li>Elegí el mejor resultado.</li>
+            <li>Abrí en <strong>Canva, Figma o CapCut</strong>.</li>
+            <li>Agregá el texto, logo y CTA sobre la imagen.</li>
+            <li>Si necesitás video, animá la imagen o usá el video generado.</li>
+            <li>Agregá la voz en off si corresponde.</li>
+          </ol>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    Victrix AI Content Prompt Builder · Uso interno · Victrix Solutions
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
